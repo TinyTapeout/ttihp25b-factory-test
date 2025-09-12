@@ -14,9 +14,11 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttihp25b
+        uses: TinyTapeout/tt-gds-action@librelane
         with:
           pdk: ihp
+          tools-ref: tech-refactor
+          librelane-version: 3.0.0.dev38
 
   precheck:
     needs: gds
@@ -26,6 +28,7 @@ jobs:
         uses: TinyTapeout/tt-gds-action/precheck@ttihp25b
         with:
           pdk: ihp
+          tools-ref: tech-refactor
 
   gl_test:
     needs: gds
